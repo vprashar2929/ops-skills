@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/wshobson/agents",
-  "revision": "51b9ae3ac68d9c236549a9b57f5dca7e6c0c168c",
+  "revision": "c96b5f6552dba32e4492307493ee613581430715",
   "path": "plugins/cloud-infrastructure/skills/service-mesh-observability",
   "modified": false,
   "entrypoint_mapping": {

@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/google/skills",
-  "revision": "2194d3b8b1f31975fef2f1a0ae6b9ab55bd7ceee",
+  "revision": "56fba3e82a6b6914ad7028f9fd8a1c594479e899",
   "path": "skills/cloud/gke-node-notready",
   "modified": false,
   "entrypoint_mapping": {
