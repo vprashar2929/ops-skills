@@ -1,0 +1,58 @@
+name: Renovate signatures
+
+# Main requires verified signatures. GitHub's "Update branch" rebase rewrites
+# Renovate's GitHub-signed commit as an unsigned one, and Renovate then stops
+# updating the edited branch. Ask Renovate to regenerate it with a signed commit.
+on:
+  pull_request:
+    types: [opened, reopened, synchronize]
+
+permissions: {}
+
+jobs:
+  request-signed-rebase:
+    # Renovate's own pushes are signed and never need this, which also prevents
+    # loops. Fork PRs cannot receive a writable token.
+    if: >-
+      startsWith(github.head_ref, 'renovate/') &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.sender.login != 'renovate[bot]'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    permissions:
+      pull-requests: write
+    concurrency:
+      group: renovate-signatures-${{ github.event.pull_request.number }}
+      cancel-in-progress: true
+    steps:
+      - name: Ask Renovate to replace unsigned commits
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          commits="$RUNNER_TEMP/commits.json"
+          pr="$RUNNER_TEMP/pr.json"
+          gh api "repos/$REPOSITORY/pulls/$PR/commits?per_page=100" > "$commits"
+          if jq -e 'all(.[]; .commit.verification.verified)' "$commits" > /dev/null; then
+            echo "All commits on PR #$PR have verified signatures."
+            exit 0
+          fi
+          # A Renovate rebase discards other authors' commits, so leave those to a person.
+          if ! jq -e 'all(.[]; .author.login == "renovate[bot]")' "$commits" > /dev/null; then
+            echo "::error::PR #$PR has unsigned commits and changes not authored by Renovate. Re-sign them locally; a Renovate rebase would discard them."
+            exit 1
+          fi
+          gh api "repos/$REPOSITORY/pulls/$PR" > "$pr"
+          if jq -e '.body // "" | contains("- [x] <!-- rebase-check -->")' "$pr" > /dev/null; then
+            echo "Renovate rebase of PR #$PR is already requested."
+            exit 0
+          fi
+          if ! jq -e '.body // "" | contains("- [ ] <!-- rebase-check -->")' "$pr" > /dev/null; then
+            echo "::error::PR #$PR has no Renovate rebase checkbox; ask Renovate to rebase it manually."
+            exit 1
+          fi
+          jq '{body: (.body | sub("- \\[ \\] <!-- rebase-check -->"; "- [x] <!-- rebase-check -->"))}' "$pr" |
+            gh api --method PATCH "repos/$REPOSITORY/pulls/$PR" --input - > /dev/null
+          echo "::notice::Unsigned Renovate commits on PR #$PR; asked Renovate to regenerate the branch with a signed commit."

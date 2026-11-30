@@ -191,6 +191,15 @@ diffs and the CI bundle before merging; passing format checks does not approve n
 instructions. Upstream moves or incompatible content can still require changes
 to the selections or local procedures. Running the bot requires separate repository setup.
 
+Main requires up-to-date branches with verified signatures. Renovate rebases its open
+PRs whenever main moves and commits through GitHub, which signs them; after merging
+one update, wait for Renovate to rebase the others. Avoid **Update branch → Update
+with rebase**: GitHub's rebased commits are unsigned, and Renovate stops updating a
+branch someone else changed. If that happens to a PR containing only Renovate's
+commits, the [Renovate signatures](.github/workflows/renovate-signatures.yml) workflow
+ticks its rebase checkbox so Renovate regenerates the branch. Re-sign your own
+commits locally.
+
 ## Contributing
 
 For a local end-user trial without GCP, use the [kind example](examples/kind/README.md).
