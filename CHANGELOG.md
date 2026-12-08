@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.1.8](https://github.com/vprashar2929/ops-skills/compare/ops-triage-v0.1.7...ops-triage-v0.1.8) (2026-12-08)
+
+
+### Bug Fixes
+
+* **deps:** update upstream/google-skills digest to 7ed844c ([8d32655](https://github.com/vprashar2929/ops-skills/commit/8d3265592018d83e470de9d889729b01c3873c7a))
+* **deps:** update upstream/google-skills digest to 7ed844c ([5c92288](https://github.com/vprashar2929/ops-skills/commit/5c9228822d45eec70fc6aa41479621e91b5c011e))
+* **deps:** update upstream/wshobson-agents digest to e66c24f ([98b83b8](https://github.com/vprashar2929/ops-skills/commit/98b83b8699a790541b90760f7dd463f46d6742e2))
+* **deps:** update upstream/wshobson-agents digest to e66c24f ([8987a1c](https://github.com/vprashar2929/ops-skills/commit/8987a1cedfddbc7bfad2396fea5d4d8966b70394))
+
 ## [0.1.7](https://github.com/vprashar2929/ops-skills/compare/ops-triage-v0.1.6...ops-triage-v0.1.7) (2026-11-30)
 
 
