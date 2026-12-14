@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/wshobson/agents",
-  "revision": "e66c24f24d475dff3d34cc3042038b4003ced44e",
+  "revision": "36715e2bc3094d584612ec4cf91d290bfb526ac8",
   "path": "plugins/cloud-infrastructure/skills/istio-traffic-management",
   "modified": false,
   "entrypoint_mapping": {
