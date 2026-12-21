@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/google/skills",
-  "revision": "e0e0e1e496bf98eeadb6cae905e27002dcb1d244",
+  "revision": "4f45609398939b38c39045e4c1d0a184b99838ac",
   "path": "skills/cloud/gke-cluster-autoscaler",
   "modified": false,
   "entrypoint_mapping": {
